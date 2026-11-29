@@ -1,59 +1,53 @@
 # Astrofluenced
 
-Static website export from Webflow with local fixes for offline viewing.
+A static archive of the 2023 Astrofluenced website, rescued from a Webflow export in 2025. It is live at [generative-horoscopes.august.style](https://generative-horoscopes.august.style/).
 
-## Overview
+## What It Was
 
-This is a static export of the Astrofluenced website, enhanced with various scripts to make the content viewable offline and fix common issues with static Webflow exports.
+  - Astrofluenced was astrology-based personal development content, written and illustrated by AI and run by one person.
+  - Each week, about an hour of data entry in Notion fed Make.com scenarios. LLMs wrote the copy, Adobe Firefly made the art, and Make published to the Webflow CMS.
+  - The homepage gives the weekly shape: 15 horoscope updates per sign, so 180 horoscopes a week, plus a 3-part personal development series, a weekly energy planner, and daily chart readings.
+  - Sean designed the site in Webflow around hand-illustrated art, with Lottie line drawings that animate on scroll.
 
-## Features
+## What's Here
 
-- Fixed relative paths for assets and links
-- Added HTML extensions to internal links
-- Fixed conditional content that would normally require CMS connectivity
-- Fixed zodiac images and created placeholders where needed
-- Added art style interpretations and visual timelines
-- Created collection pages for horoscopes
-- Local server for easy viewing
+  + 142 HTML pages, frozen in October 2023
+    - `learn-design-trends/`: 12 design-movement pages and 12 art-history visual timelines
+    - `astrology-reading/`: horoscope collections, dated chart analyses, and planners
+    - `about/` and the root pages
+  - `assets/`: images, Lottie files, CSS, and JS, all local (about 110 MB)
+  - `scripts/rescue/`: the repair scripts, explained by group in their own README
+  - `start_local_server.py`: serves the site locally
 
-## Scripts
+## The Rescue
 
-Various Python scripts have been created to fix common issues:
+The Webflow export arrived broken. Links pointed at pages that didn't exist, images came through corrupted or missing, and asset paths went dead. Much of the original UX depended on CMS content and date-conditional visibility, which a static export can't run.
 
-- `fix_conditional_content.py` - Makes conditionally hidden content visible
-- `fix_external_links.py` - Converts external links to local ones
-- `fix_zodiac_images.py` - Ensures zodiac images display correctly
-- `fix_horoscope_collections.py` - Creates content for horoscope collection pages
-- `fix_art_deco_images.py` - Fixes art deco images
-- `fix_artist_interpretations.py` - Adds artist interpretation images
-- `fix_timeline_interpretations.py` - Adds visual timeline images
-- And many more to address specific issues
+28 Python scripts repaired it in March 2025. 27 of them, now in `scripts/rescue/`, fixed paths and links, recovered and replaced images, and rebuilt what the CMS used to fill in. The 28th, `start_local_server.py`, serves the result.
 
-## Local Development
+This was one of three Webflow exports rescued the same way. Across the three, 55 Python scripts brought back 1,326 pages:
 
-1. Clone this repository
-2. Run the local server:
-   ```
-   python start_local_server.py
-   ```
-3. Open your browser to http://localhost:8000
+| Site                                 | Repo            | Scripts | Pages |
+| ------------------------------------ | --------------- | ------- | ----- |
+| 2023 portfolio                       | `webflow-2023`  | 16      | 75    |
+| ArtMovementMuseum store and lookbook | `webflow-store` | 11      | 1,109 |
+| Astrofluenced                        | `astrofluenced` | 28      | 142   |
 
-## GitHub Pages Deployment
+A Framer CMS export from the same pipeline, `framer-cms-lookbook`, holds 499 pages and needed no scripts.
 
-To deploy to GitHub Pages:
+Some breakage remains. A few homepage images, the horoscope detail and pagination links, and the timelines' narrative text never came back. That text wasn't in the export.
 
-1. Push this repository to GitHub
-2. Go to Repository Settings > Pages
-3. Select the branch you want to publish from (usually `main`)
-4. Choose the root folder `/` as the source
-5. Click Save
-6. Your site will be published at `https://[your-username].github.io/astrofluenced/`
+## Run It Locally
 
-## Notes
+```bash
+python3 start_local_server.py
+```
 
-- The site is large (over 100MB) due to the comprehensive content and assets
-- All scripts are small and stored in the root directory for easy access
-- This is a static version and does not include dynamic CMS features
+It serves the repo root at `http://localhost:8000` and opens a browser. Locally, open pages by their `.html` names. GitHub Pages also serves them without the extension.
+
+## Status
+
+Archived. The site's content is as it was in 2023. A November 2026 cleanup removed Webflow placeholder text from the timelines and fixed the art-history pages' broken artwork paths.
 
 ## Site Recovery Status
 
