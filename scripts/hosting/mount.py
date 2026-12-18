@@ -93,6 +93,8 @@ def target(page, url):
 
 def link(page, url):
     raw = html.unescape(url.strip())
+    if raw.startswith("#./"):  # a path the rescue turned into a fragment, so a click did nothing
+        raw = raw[1:]
     file, repaired = target(page, raw)
     if not file:
         # Still missing. An absolute path has to miss inside the site, where 404.html answers.
