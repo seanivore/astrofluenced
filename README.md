@@ -1,6 +1,6 @@
 # Astrofluenced
 
-A static archive of the 2023 Astrofluenced website, rescued from a Webflow export in 2025. It is live at [generative-horoscopes.august.style](https://generative-horoscopes.august.style/).
+A static archive of the 2023 Astrofluenced website, rescued from a Webflow export in 2025. It is live at [ai.august.style/generative-content/content-pipeline](https://ai.august.style/generative-content/content-pipeline).
 
 ## What It Was
 
@@ -17,6 +17,7 @@ A static archive of the 2023 Astrofluenced website, rescued from a Webflow expor
     - `about/` and the root pages
   - `assets/`: images, Lottie files, CSS, and JS, all local (about 110 MB)
   - `scripts/rescue/`: the repair scripts, explained by group in their own README
+  - `scripts/hosting/`: fits the pages to their address on the portfolio
   - `start_local_server.py`: serves the site locally
 
 ## The Rescue
@@ -35,7 +36,19 @@ This was one of three Webflow exports rescued the same way. Across the three, 55
 
 A Framer CMS export from the same pipeline, `framer-cms-lookbook`, holds 499 pages and needed no scripts.
 
-Some breakage remains. A few homepage images, the horoscope detail and pagination links, and the timelines' narrative text never came back. That text wasn't in the export.
+Some breakage remains. The shop page, most horoscope detail pages, and the timelines' narrative text never came back. They weren't in the export.
+
+## Where It Serves
+
+GitHub Pages serves this repo's files at `seanivore.github.io/astrofluenced`, and the portfolio (`360-design`) proxies them by rewrite:
+
+  - `/generative-content/content-pipeline`: the site, from `index.html`
+
+`scripts/hosting/mount.py` fits the pages to that address, from `scripts/hosting/mount.json`. Run it after editing or adding a page; `--check` lists what it would change.
+
+  - The front page links by absolute path, so it looks unstyled in a local preview. Every other page previews as usual.
+  - Links the rescue left pointing at the wrong path are repaired when the file they meant is in the repo.
+  - Each page's canonical link names its address on `ai.august.style`.
 
 ## Run It Locally
 
