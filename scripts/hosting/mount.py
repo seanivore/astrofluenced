@@ -26,6 +26,9 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((Path(__file__).parent / "mount.json").read_text(encoding="utf-8"))
 MOUNTS = CONFIG["mounts"]  # the longest folder first
 FILES = {f for f in subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\0") if f and (ROOT / f).exists()}
+PREFIXED = {}
+for f in FILES:
+    PREFIXED.setdefault(re.sub(r"(^|/)[0-9a-f]{24}_([^/]+)$", r"\1\2", f), []).append(f)
 SAFE = "/:@!$&'()*+,;=~"
 
 ATTRIBUTE = re.compile(r'(\s(?:href|src|data-src|poster|data-poster-url|srcset|imagesrcset)=")([^"]*)(")')
@@ -65,6 +68,8 @@ def repairs(path):
         yield re.sub(r"^.+/(assets/)", r"\1", path)
     for old, new in CONFIG.get("renamed", {}).items():
         yield path.replace(old, new)
+    if len(PREFIXED.get(path, [])) == 1:                                      # the ID Webflow put before a file's name
+        yield PREFIXED[path][0]
 
 
 def target(page, url):
@@ -90,7 +95,12 @@ def link(page, url):
     raw = html.unescape(url.strip())
     file, repaired = target(page, raw)
     if not file:
-        return url
+        # Still missing. An absolute path has to miss inside the site, where 404.html answers.
+        parts = urlsplit(raw)
+        fitted = raw.startswith(tuple(m["at"] for m in MOUNTS))
+        if parts.scheme or parts.netloc or not parts.path or fitted or not (absolute(page) or raw.startswith("/")):
+            return url
+        return html.escape(MOUNTS[-1]["at"] + posixpath.normpath(posixpath.join("/" + posixpath.dirname(page), raw)))
     tail = raw[raw.index("#"):] if "#" in raw else ""
     if file == page and tail:
         return html.escape(tail)

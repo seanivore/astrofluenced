@@ -2,5 +2,11 @@
   "host": "https://ai.august.style",
   "mounts": [
     { "folder": "", "at": "/generative-content/content-pipeline", "front": "index.html" }
-  ]
+  ],
+  "renamed": {
+    "astrology-reading/today/horoscope/aries/love-predictions": "astrology-reading/today/horoscope/aries/love-romance-prediction",
+    "astrology-reading/today/horoscope/aries/outfit-guide": "astrology-reading/today/horoscope/aries/what-wear-clothing",
+    "astrology-reading/today/horoscope/aries/cash-flow": "astrology-reading/today/horoscope/aries/career-money-finances",
+    "astrology-reading/today/horoscope/aries/venus-mars.html": "astrology-reading/today/horoscope/aries/venus-mars-influence-beauty-sex.html"
+  }
 }
