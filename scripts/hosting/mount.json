@@ -1,0 +1,6 @@
+{
+  "host": "https://ai.august.style",
+  "mounts": [
+    { "folder": "", "at": "/generative-content/content-pipeline", "front": "index.html" }
+  ]
+}
