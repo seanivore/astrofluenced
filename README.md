@@ -40,7 +40,7 @@ Some breakage remains. The shop page, most horoscope detail pages, and the timel
 
 ## Where It Serves
 
-GitHub Pages serves this repo's files at `seanivore.github.io/astrofluenced`, and the portfolio (`360-design`) proxies them by rewrite:
+GitHub Pages serves this repo's pages at `seanivore.github.io/astrofluenced`, and the CDN serves a copy of its images from `cdn.august.style/media/sites/astrofluenced/`. The portfolio (`360-design`) proxies both by rewrite:
 
   - `/generative-content/content-pipeline`: the site, from `index.html`
 
@@ -49,6 +49,8 @@ GitHub Pages serves this repo's files at `seanivore.github.io/astrofluenced`, an
   - The front page links by absolute path, so it looks unstyled in a local preview. Every other page previews as usual.
   - Links the rescue left pointing at the wrong path are repaired when the file they meant is in the repo.
   - Each page's canonical link names its address on `ai.august.style`.
+
+After adding an image, run `scripts/hosting/upload_media.sh`. GitHub Pages alone isn't enough for the images: about 1 cold request in 300 came back as a 503 (December 2026).
 
 ## Run It Locally
 
